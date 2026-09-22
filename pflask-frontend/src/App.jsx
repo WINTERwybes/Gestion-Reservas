@@ -4,41 +4,49 @@ import ResetPasswordPage from './pages/ResetPasswordPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import DashboardPage from './pages/DashboardPage';
+import ReservasPage from './pages/ReservasPage';
 import { ProtectedRoute } from './components/ProtectedRoute';
 
 function App() {
   return (
     <Routes>
-      {/* Si entran a la raíz, los mandamos al login */}
+      {/* Redirección raíz */}
       <Route path="/" element={<Navigate to="/login" replace />} />
-      
-      {/* Ruta pública */}
+
+      {/* Rutas públicas */}
       <Route path="/login" element={<LoginPage />} />
-
       <Route path="/register" element={<RegisterPage />} />
-
-      {/* Ruta pública para solicitar recuperación */}
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-
       <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
 
-      
-      {/* Ruta protegida: Solo accesible si hay sesión iniciada */}
-      <Route 
-        path="/dashboard" 
+      {/* Dashboard principal - todos los roles */}
+      <Route
+        path="/dashboard"
         element={
           <ProtectedRoute>
             <DashboardPage />
           </ProtectedRoute>
-        } 
+        }
       />
-      <Route 
-        path="/admin-dashboard" 
+
+      {/* Reservas - todos los roles (se adapta al rol) */}
+      <Route
+        path="/reservas"
         element={
-          <ProtectedRoute allowedRoles={['admin']}>
+          <ProtectedRoute>
+            <ReservasPage />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* Gestión de usuarios - solo admin */}
+      <Route
+        path="/usuarios"
+        element={
+          <ProtectedRoute allowedRoles={['admin', 'administrador']}>
             <DashboardPage />
           </ProtectedRoute>
-        } 
+        }
       />
     </Routes>
   );
