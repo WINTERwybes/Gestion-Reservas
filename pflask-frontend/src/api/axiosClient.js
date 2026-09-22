@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // Aquí colocarás la URL base del servidor que levante tu compañero
 const axiosClient = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000',
+  baseURL: import.meta.env.VITE_API_URL || 'http://127.0.0.1:5000',
   headers: { 'Content-Type': 'application/json' }
 });
 
