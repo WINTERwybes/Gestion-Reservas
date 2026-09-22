@@ -8,6 +8,7 @@ from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy.exc import IntegrityError
 
 from extensions import db
+from auth.models import Administrador
 
 load_dotenv()
 
@@ -185,19 +186,6 @@ def obtener_administrador(id_administrador):
 # Necesario porque cancha.id_administrador es FK NOT NULL.
 # No se implementan rutas de administración de usuarios.
 # ==========================================================
-
-class Administrador(db.Model):
-    __tablename__ = "administrador"
-
-    id_administrador = db.Column(db.Integer, primary_key=True)
-    nivel_acceso = db.Column(db.String(30), nullable=False)
-    fecha_designado = db.Column(db.Date, nullable=False)
-    area_responsabilidad = db.Column(db.String(100))
-    id_usuario = db.Column(
-        db.Integer,
-        db.ForeignKey("usuario.id_usuario"),
-        nullable=False,
-    )
 
 
 # ==========================================================
