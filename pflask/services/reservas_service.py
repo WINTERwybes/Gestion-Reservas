@@ -432,9 +432,6 @@ def _validaciones_reserva(fecha_reserva, hora_inicio, hora_fin, duracion_h=None,
         if choque:
             alternativas = _horarios_disponibles(id_cancha, fecha_reserva, duracion_h)
             mensaje = "La cancha no está disponible en ese horario."
-            if alternativas:
-                mensaje += f" Horarios libres: {', '.join(alternativas[:4])}."
-            raise ValueError(mensaje)
         return cancha
     return None
 
