@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react"; // <--- Se importa como "type"
 import { useParams, useNavigate, Link } from "react-router-dom";
-import api from "../services/api";
+import { api } from "../services/api";
 
 function ReservaFormPage() {
   const { idCancha } = useParams();
@@ -76,7 +76,7 @@ function ReservaFormPage() {
         <button 
           type="submit" 
           disabled={enviando}
-          style={{ padding: "10px", background: "#007bff", color: "white", border: "none", borderRadius: "5px", cursor: "pointer" }}
+          style={{ padding: "10px", background: "#0F7F82", color: "white", border: "none", borderRadius: "999px", cursor: "pointer" }}
         >
           {enviando ? "Guardando..." : "Confirmar Reserva"}
         </button>
